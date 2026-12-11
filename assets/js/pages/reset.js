@@ -1,4 +1,4 @@
-/* reset.html?token=...: GET + PUT api/password.php (also used for "set your password" links) */
+/* reset?token=...: GET + PUT api/password.php (also used for "set your password" links) */
 SN.boot({ title: 'Reset password' }).then(function () {
   var token = SN.qs('token') || '', form = document.getElementById('reset-form'), box = document.getElementById('reset-msg');
   SN.api('GET', 'password.php?token=' + encodeURIComponent(token)).then(function (r) {
@@ -11,7 +11,7 @@ SN.boot({ title: 'Reset password' }).then(function () {
     SN.api('PUT', 'password.php', { token: token, password: form.elements.password.value }).then(function (r) {
       SN.busy(btn, false);
       if (!r.ok) { SN.alert(box, r.data.message); return; }
-      location.href = SN.url('login.html');
+      location.href = SN.url('login');
     });
   });
 });

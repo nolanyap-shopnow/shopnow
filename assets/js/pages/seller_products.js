@@ -21,7 +21,7 @@ SN.boot({ roles: ['seller'], title: 'My Products', deniedText: 'Only seller acco
       if (!r.ok) { SN.alert(msg, r.data.message); return; }
       cache = {}; r.data.data.forEach(function (p) { cache[p.id] = p; });
       table.innerHTML = '<table class="table bg-white"><tr><th>Product</th><th>Price</th><th>Stock</th><th>Action</th></tr>' + r.data.data.map(function (p) {
-        return '<tr><td><a href="' + SN.url('product.html?id=' + p.id) + '">' + SN.esc(p.name) + '</a><br><small class="text-muted">' + SN.esc(p.sku) + ' · ' + SN.esc(p.category) + '</small></td><td>' + SN.money(p.price) + '</td><td>' + p.stock + '</td>' +
+        return '<tr><td><a href="' + SN.url('product?id=' + p.id) + '">' + SN.esc(p.name) + '</a><br><small class="text-muted">' + SN.esc(p.sku) + ' · ' + SN.esc(p.category) + '</small></td><td>' + SN.money(p.price) + '</td><td>' + p.stock + '</td>' +
           '<td class="text-nowrap"><button class="btn btn-sm btn-outline-primary" data-edit="' + p.id + '">Edit</button> <button class="btn btn-sm btn-danger" data-del="' + p.id + '">Delete</button></td></tr>';
       }).join('') + '</table>' + (r.data.total ? '' : '<div class="empty-state"><h5>No products yet</h5><p>Add your first product with the form above.</p></div>') + SN.pagination(r.data.page, r.data.pages);
       var want = parseInt(SN.qs('edit'), 10);

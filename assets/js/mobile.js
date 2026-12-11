@@ -24,7 +24,7 @@
     if (extra.foreground) {
       // app is open: show a small message instead of a phone notification, and bump the bell
       if (typeof window.toast === 'function') window.toast((d.title ? d.title + ': ' : '') + (d.message || ''));
-      var bell = document.querySelector('a.chip[href$="notifications.html"]');
+      var bell = document.querySelector('a.chip[href$="notifications"]');
       if (bell && !bell.querySelector('.badge-dot')) { var dot = document.createElement('i'); dot.className = 'badge-dot'; bell.appendChild(dot); }
       return;
     }

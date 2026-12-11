@@ -11,7 +11,7 @@ SN.boot({ login: true, title: 'My Profile' }).then(function (s) {
       shopBox.hidden = false;
       var a = d.default_address;
       document.getElementById('def-addr').innerHTML = a ? '<b>' + SN.esc(a.full_name) + '</b> ' + SN.esc(a.phone) + ' <span class="tag orange">Default</span><br>' + SN.esc(a.text)
-        : 'No address yet. <a href="address_form.html">Add one</a> so checkout is quick.';
+        : 'No address yet. <a href="address_form">Add one</a> so checkout is quick.';
       document.getElementById('apply-link').hidden = d.role !== 'customer';
     }
   }

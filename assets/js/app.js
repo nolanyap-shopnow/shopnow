@@ -49,7 +49,7 @@ var Favs = (function () {
     box.textContent = '';
     if (!favs.length) { box.appendChild(el('p', 'fav-empty', 'Tap the heart on a product to save it here.')); return; }
     favs.slice(-4).reverse().forEach(function (f) {
-      var a = el('a', 'fav-item'); a.href = APP_BASE + 'product.html?id=' + encodeURIComponent(f.id);
+      var a = el('a', 'fav-item'); a.href = APP_BASE + 'product?id=' + encodeURIComponent(f.id);
       var t = el('span', 'fav-thumb');
       if (okImg(f.img)) { var im = document.createElement('img'); im.src = f.img; im.alt = ''; t.appendChild(im); } else { t.textContent = (f.name || '?').charAt(0).toUpperCase(); }
       a.appendChild(t); a.appendChild(el('span', 'fav-name', f.name)); box.appendChild(a);

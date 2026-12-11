@@ -9,7 +9,7 @@ SN.boot({ guest: true, title: 'Register' }).then(function () {
     SN.api('POST', 'register.php', SN.formData(form)).then(function (r) {
       SN.busy(btn, false);
       if (!r.ok) { SN.alert(box, r.data.message); return; }
-      location.href = SN.url('login.html');   // the success message is shown there
+      location.href = SN.url('login');   // the success message is shown there
     });
   });
 });

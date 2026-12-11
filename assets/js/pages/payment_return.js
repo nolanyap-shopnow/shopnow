@@ -1,4 +1,4 @@
-/* payment_return.html?ref=...&r=success|cancel  (PayMongo sends the buyer here): POST api/payment.php */
+/* payment_return?ref=...&r=success|cancel  (PayMongo sends the buyer here): POST api/payment.php */
 SN.boot({ title: 'Payment' }).then(function () {
   var box = document.getElementById('pay-result');
   SN.api('POST', 'payment.php', { ref: SN.qs('ref') || '', result: SN.qs('r') || '' }).then(function (r) {

@@ -1,4 +1,4 @@
-/* index.html (Explore): GET api/products.php with search, price range, sort and pages */
+/* ./ (Explore): GET api/products.php with search, price range, sort and pages */
 SN.boot({ title: 'Explore' }).then(function (s) {
   var q = SN.qs('q') || '', min = SN.qs('min') || '', max = SN.qs('max') || '';
   var sort = ['newest', 'low', 'high'].indexOf(SN.qs('sort')) >= 0 ? SN.qs('sort') : 'newest';
@@ -21,8 +21,8 @@ SN.boot({ title: 'Explore' }).then(function (s) {
     document.getElementById('pay-title').textContent = online ? 'Pay your way' : 'Pay when it arrives';
     document.getElementById('pay-text').textContent = online ? 'Cash on delivery, GCash, Maya or card.' : 'Cash on delivery on every order. No card needed.';
     var sell = document.getElementById('sell-box');
-    if (!u) sell.innerHTML = '<a class="go" href="register.html" aria-label="Create an account">' + SN.icon('arrow', 18) + '</a><h2>Sell on ShopNow</h2><p>Register as a seller. An admin reviews every account.</p>';
-    else if (u.role === 'customer') sell.innerHTML = '<a class="go" href="seller/apply.html" aria-label="Start selling">' + SN.icon('arrow', 18) + '</a><h2>Start selling</h2><p>Open your own shop. You can keep shopping with the same account.</p>';
+    if (!u) sell.innerHTML = '<a class="go" href="register" aria-label="Create an account">' + SN.icon('arrow', 18) + '</a><h2>Sell on ShopNow</h2><p>Register as a seller. An admin reviews every account.</p>';
+    else if (u.role === 'customer') sell.innerHTML = '<a class="go" href="seller/apply" aria-label="Start selling">' + SN.icon('arrow', 18) + '</a><h2>Start selling</h2><p>Open your own shop. You can keep shopping with the same account.</p>';
     else sell.innerHTML = '<a class="go" href="#items" aria-label="See products">' + SN.icon('arrow', 18) + '</a><h2>Fresh from sellers</h2><p>Every seller is reviewed by an admin before listing.</p>';
     var t = (online ? 'COD, GCash, Maya &amp; cards' : 'Cash on delivery');
     var one = '<span>' + t + '</span><span>Admin-verified sellers</span><span>Track every order</span><span>Save favourites with the heart</span><span>Quick view any product</span>';

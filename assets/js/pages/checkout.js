@@ -6,15 +6,15 @@ SN.boot({ roles: ['customer', 'seller'], title: 'Checkout', deniedText: 'Only cu
     var d = r.data, addr = d.addresses, chosen = addr.filter(function (a) { return a.id === pick; })[0] || addr[0];
     var h = '';
     if (d.adjusted) h += '<div class="alert alert-info">Some items were removed or adjusted because they are no longer available.</div>';
-    h += '<div id="co-msg"></div><form class="co" id="co-form"><section class="co-card co-addr"><div class="co-head"><h2>' + SN.icon('pin', 19) + ' Delivery Address</h2>' + (addr.length ? '<a href="addresses.html">Manage</a>' : '') + '</div>';
-    if (!addr.length) h += '<div class="co-empty"><p>You don\'t have a delivery address yet.</p><a class="btn btn-orange" href="address_form.html?return=checkout">' + SN.icon('plus', 16) + ' Add New Address</a></div>';
+    h += '<div id="co-msg"></div><form class="co" id="co-form"><section class="co-card co-addr"><div class="co-head"><h2>' + SN.icon('pin', 19) + ' Delivery Address</h2>' + (addr.length ? '<a href="addresses">Manage</a>' : '') + '</div>';
+    if (!addr.length) h += '<div class="co-empty"><p>You don\'t have a delivery address yet.</p><a class="btn btn-orange" href="address_form?return=checkout">' + SN.icon('plus', 16) + ' Add New Address</a></div>';
     else {
       h += '<div class="addr-pick">';
       addr.forEach(function (a) {
         h += '<label class="addr-opt-card"><input type="radio" name="address_id" value="' + a.id + '"' + (a.id === chosen.id ? ' checked' : '') + '><span class="addr-opt-body"><b>' + SN.esc(a.full_name) + '</b> <span class="text-muted">' + SN.esc(a.phone) + '</span>' +
           (a.is_default ? '<span class="tag orange">Default</span>' : '') + '<span class="tag">' + SN.esc(a.label) + '</span><small>' + SN.esc(a.text) + '</small></span></label>';
       });
-      h += '</div><a class="co-add" href="address_form.html?return=checkout">' + SN.icon('plus', 15) + ' Add a new address</a>';
+      h += '</div><a class="co-add" href="address_form?return=checkout">' + SN.icon('plus', 15) + ' Add a new address</a>';
     }
     h += '</section>';
     d.groups.forEach(function (g) {

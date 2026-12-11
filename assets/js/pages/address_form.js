@@ -2,7 +2,7 @@
    The Region > Province > City > Barangay picker is assets/js/address.js (loaded after the form is filled). */
 SN.boot({ login: true, title: 'Address' }).then(function () {
   var id = parseInt(SN.qs('id'), 10) || 0, toCheckout = SN.qs('return') === 'checkout';
-  var back = toCheckout ? 'checkout.html' : 'addresses.html';
+  var back = toCheckout ? 'checkout' : 'addresses';
   var form = document.querySelector('[data-address-form]'), msg = document.getElementById('addr-msg');
   document.getElementById('back').href = back;
   document.getElementById('addr-title').textContent = id ? 'Edit Address' : 'New Address';
@@ -20,7 +20,7 @@ SN.boot({ login: true, title: 'Address' }).then(function () {
     var loc = [a.region, a.province, a.city, a.barangay].filter(Boolean).join(', '), lt = form.querySelector('[data-loc-text]');
     if (loc) { lt.textContent = loc; lt.classList.remove('ph'); }
     if (id) document.getElementById('del-btn').hidden = false;
-    var sc = document.createElement('script'); sc.src = SN.url('assets/js/address.js?v=6'); document.body.appendChild(sc);   // the location picker
+    var sc = document.createElement('script'); sc.src = SN.url('assets/js/address.js?v=7'); document.body.appendChild(sc);   // the location picker
   });
 
   form.addEventListener('submit', function (e) {
@@ -35,7 +35,7 @@ SN.boot({ login: true, title: 'Address' }).then(function () {
         SN.busy(btn, false);
         if (!r.ok) { SN.alert(msg, r.data.message); return; }
         SN.flashNext(r.data.message);
-        location.href = toCheckout ? 'checkout.html?address=' + r.data.data.id : 'addresses.html';
+        location.href = toCheckout ? 'checkout?address=' + r.data.data.id : 'addresses';
       });
     }, 0);
   });

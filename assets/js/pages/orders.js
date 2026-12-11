@@ -11,7 +11,7 @@ SN.boot({ roles: ['customer', 'seller'], title: 'My Purchases' }).then(function 
     var h = '<article class="o-card" data-reveal><header class="o-head"><span class="o-shop">' + SN.icon('store', 17) + '<b>' + SN.esc(o.shop_name || 'ShopNow seller') + '</b></span>' +
       '<span class="o-meta">Order #' + o.id + ' · ' + SN.fmtDate(o.created_at, true) + '</span><span class="o-status">' + SN.statusBadge(o.status) + '</span></header>';
     o.items.forEach(function (it) {
-      h += '<a class="co-item" href="' + SN.url('product.html?id=' + it.product_id) + '"><span class="cart-thumb">' + (it.image ? '<img src="' + SN.esc(it.image) + '" alt="">' : '<span class="ph">' + SN.esc(SN.firstLetter(it.name)) + '</span>') +
+      h += '<a class="co-item" href="' + SN.url('product?id=' + it.product_id) + '"><span class="cart-thumb">' + (it.image ? '<img src="' + SN.esc(it.image) + '" alt="">' : '<span class="ph">' + SN.esc(SN.firstLetter(it.name)) + '</span>') +
         '</span><span class="co-name">' + SN.esc(it.name) + '<small>× ' + it.quantity + '</small></span><b>' + SN.money(it.subtotal) + '</b></a>';
     });
     if (o.ship.address) h += '<p class="o-ship">' + SN.icon('pin', 15) + '<span><b>' + SN.esc(o.ship.name) + '</b> ' + SN.esc(o.ship.phone) + '<br>' + SN.esc(o.ship.address) + '</span></p>';
@@ -30,7 +30,7 @@ SN.boot({ roles: ['customer', 'seller'], title: 'My Purchases' }).then(function 
       if (!r.ok) { SN.alert(box, r.data.message); return; }
       tab = r.data.tab;
       tabsEl.innerHTML = Object.keys(r.data.tabs).map(function (k) { return '<a class="' + (k === tab ? 'active' : '') + '" href="?tab=' + k + '">' + SN.esc(r.data.tabs[k]) + '</a>'; }).join('');
-      box.innerHTML = r.data.data.map(card).join('') || '<div class="empty-state"><h5>No orders here</h5><p>' + (tab === 'all' ? 'When you buy something it will show up here.' : 'Nothing in “' + SN.esc(r.data.tabs[tab]) + '” right now.') + '</p><a class="btn btn-primary" href="' + SN.url('index.html#items') + '">Start shopping</a></div>';
+      box.innerHTML = r.data.data.map(card).join('') || '<div class="empty-state"><h5>No orders here</h5><p>' + (tab === 'all' ? 'When you buy something it will show up here.' : 'Nothing in “' + SN.esc(r.data.tabs[tab]) + '” right now.') + '</p><a class="btn btn-primary" href="' + SN.url('./#items') + '">Start shopping</a></div>';
       SN.after(box);
     });
   }

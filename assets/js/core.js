@@ -10,8 +10,13 @@
   var script = document.currentScript;
   var BASE = script.src.replace(/assets\/js\/core\.js.*$/, '');          // absolute address of the site root
   var BASE_PATH = new URL(BASE).pathname;                                 // e.g. "/" or "/shopnow/"
-  var HERE = location.pathname.slice(BASE_PATH.length) || 'index.html';   // e.g. "seller/orders.html"
-  if (HERE.slice(-1) === '/') HERE += 'index.html';
+  /* Page names without ".html": GitHub Pages serves "login.html" at "/login" too, so links leave ".html" out. */
+  function pageKey(p) {
+    p = String(p || '').split(/[?#]/)[0].replace(/^\.\//, '').replace(/\.html$/, '');
+    if (p === '' || p.slice(-1) === '/') p += 'index';
+    return p;
+  }
+  var HERE = pageKey(location.pathname.slice(BASE_PATH.length));   // e.g. "seller/orders"
   var IN_APP = /ShopNowApp/.test(navigator.userAgent);
   /* The back end (PHP REST API) can be on another website (Z.com) than these pages (GitHub Pages). */
   var API = (window.SHOPNOW_API || (BASE + 'api/')).replace(/\/?$/, '/');
@@ -77,7 +82,12 @@
     return out;
   }
   function firstLetter(s) { return (String(s || '?').charAt(0) || '?').toUpperCase(); }
-  function url(path) { return BASE + String(path || '').replace(/^\//, ''); }
+  /* full address of a page or file; "seller/orders.html?tab=x" becomes ".../seller/orders?tab=x" */
+  function url(path) {
+    var p = String(path || '').replace(/^\//, '').replace(/^\.\//, '');
+    p = p.replace(/(^|\/)index\.html(?=$|[?#])/, '$1').replace(/\.html(?=$|[?#])/, '');
+    return BASE + p;
+  }
   function qs(name) { return new URLSearchParams(location.search).get(name); }
   /* this page's address with some query values changed ("" or null removes one) */
   function withQs(changes) {
@@ -145,9 +155,9 @@
         });
     }).catch(function () { return { ok: false, status: 0, data: { ok: false, message: 'Could not reach the server. Check your internet connection and try again.' } }; });
   }
-  function goLogin() { location.href = url('login.html?next=' + encodeURIComponent(location.pathname.slice(BASE_PATH.length) + location.search)); }
+  function goLogin() { location.href = url('login.html?next=' + encodeURIComponent(location.pathname.slice(BASE_PATH.length).replace(/\.html$/, '') + location.search)); }
   /* safe "next" target after login: only pages on this site */
-  function safeNext(n) { return n && /^[a-z0-9_\-\/]+\.html(\?[^#]*)?$/i.test(n) && n.indexOf('//') < 0 ? url(n) : null; }
+  function safeNext(n) { return n && /^[a-z0-9_\-\/]*(\.html)?(\?[^#]*)?$/i.test(n) && n.indexOf('//') < 0 ? url(n) : null; }
 
   /* ---------------- shared layout ---------------- */
   function navFor(s) {
@@ -162,7 +172,7 @@
     nav.push(['user', 'Profile', 'profile.html']);
     return { nav: nav, quick: quick };
   }
-  function isActive(href) { return href.split(/[?#]/)[0] === HERE; }
+  function isActive(href) { return pageKey(href) === HERE; }
   function dashFor(u) { return u.role === 'customer' ? 'customer/orders.html' : u.home; }
 
   function shellHTML(s) {
@@ -189,7 +199,7 @@
     h += '<button class="chip icon menu-btn" type="button" data-nav-toggle aria-label="Open menu">' + icon('menu') + '</button>';
     h += '<div class="stat"><b>' + (+s.stat[0] || 0) + '</b><span><strong>' + esc(s.stat[1]) + '</strong>' + esc(s.stat[2]) + '</span></div></div>';
     if (u) {
-      var onWeb = HERE === 'index.html';
+      var onWeb = HERE === 'index';
       h += '<nav class="seg"><a class="' + (!onWeb ? 'on' : '') + '" href="' + url(dashFor(u)) + '">Dashboard</a><a class="' + (onWeb ? 'on' : '') + '" href="' + url('index.html') + '">Website</a></nav>';
     } else h += '<span></span>';
     h += '<div class="top-right">';
@@ -228,7 +238,7 @@
      Order matters: mobile.js must be listening before cordova.js fires "deviceready". */
   function loadAppScripts() {
     if (!IN_APP) return;
-    [url('assets/js/mobile.js?v=6'), url('app-cordova/cordova.js')].forEach(function (src) {
+    [url('assets/js/mobile.js?v=7'), url('app-cordova/cordova.js')].forEach(function (src) {
       var sc = document.createElement('script'); sc.src = src; sc.async = false; document.head.appendChild(sc);
     });
   }
@@ -262,8 +272,8 @@
   /* re-run the visual effects (reveal, gallery, steppers, favourites) on new content */
   function after(root) { if (window.SNUI) window.SNUI.refresh(root); }
   function setCartCount(n) {
-    document.querySelectorAll('[data-cart-chip] .count, .sidebar a[href$="cart.html"] .count').forEach(function (c) { c.textContent = n; c.hidden = !n; });
-    var side = document.querySelector('.sidebar a[href$="cart.html"]');
+    document.querySelectorAll('[data-cart-chip] .count, .sidebar a[href$="/cart"] .count').forEach(function (c) { c.textContent = n; c.hidden = !n; });
+    var side = document.querySelector('.sidebar a[href$="/cart"]');
     if (side && !side.querySelector('.count') && n) { var em = document.createElement('em'); em.className = 'count'; em.textContent = n; side.appendChild(em); }
   }
 
