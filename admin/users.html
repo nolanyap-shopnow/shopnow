@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2341">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../assets/img/icon-192.png">
+<title>Sellers &amp; Customers · ShopNow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=6">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<!-- ShopNow front end: this page is plain HTML. Its data comes from the PHP REST API (see assets/js/config.js). -->
+<noscript><p style="padding:24px;font-family:sans-serif">ShopNow needs JavaScript. Please turn it on and reload the page.</p></noscript>
+<div id="page" hidden>
+<div class="section-heading"><h1 class="page-title mb-0">Sellers &amp; Customers</h1><a class="btn btn-primary" href="users.html?new=1">+ Add user</a></div>
+<div id="users-msg"></div>
+<div id="user-form"></div>
+<nav class="pill-tabs mb-3" aria-label="Filter by role" id="role-tabs"></nav>
+<form class="market-filter" method="get" action="users.html">
+ <input class="form-control" name="q" id="f-q" placeholder="Search name, email, shop or phone">
+ <input type="hidden" name="role" id="f-role">
+ <button class="btn btn-primary">Search</button>
+</form>
+<p class="small text-muted" id="total"></p>
+<div id="user-list"></div>
+</div>
+<script src="../assets/js/config.js?v=6"></script>
+<script src="../assets/js/core.js?v=6"></script>
+<script src="../assets/js/app.js?v=6"></script>
+<script src="../assets/js/pages/users.js?v=6"></script>
+</body>
+</html>

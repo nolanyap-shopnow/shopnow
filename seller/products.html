@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2341">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../assets/img/icon-192.png">
+<title>My Products · ShopNow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=6">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<!-- ShopNow front end: this page is plain HTML. Its data comes from the PHP REST API (see assets/js/config.js). -->
+<noscript><p style="padding:24px;font-family:sans-serif">ShopNow needs JavaScript. Please turn it on and reload the page.</p></noscript>
+<div id="page" hidden>
+<h3>Manage Products</h3>
+<div id="prod-msg"></div>
+<div class="card mb-4"><div class="card-body">
+<h5 id="form-title">Add product</h5>
+<form id="product-form">
+ <div class="form-row">
+  <div class="col-md-4"><input required name="name" class="form-control mb-2" placeholder="Product name"></div>
+  <div class="col-md-2"><input required type="number" step=".01" min="0" name="price" class="form-control mb-2" placeholder="Price"></div>
+  <div class="col-md-2"><input required type="number" min="0" name="stock" class="form-control mb-2" placeholder="Stock"></div>
+  <div class="col-md-4"><input name="image" class="form-control mb-2" placeholder="Image URL (optional)"></div>
+ </div>
+ <div class="form-row">
+  <div class="col-md-4"><input name="category" class="form-control mb-2" placeholder="Category (e.g. Kitchen)"></div>
+  <div class="col-md-8"><textarea name="gallery" rows="2" class="form-control mb-2" placeholder="Extra image URLs for the product viewer - one per line (optional, up to 8)"></textarea></div>
+ </div>
+ <textarea name="description" class="form-control mb-2" placeholder="Description"></textarea>
+ <button class="btn btn-primary" type="submit">Save product</button>
+ <button class="btn btn-outline-secondary" type="button" id="cancel-edit" hidden>Cancel</button>
+</form></div></div>
+<div id="prod-table"></div>
+</div>
+<script src="../assets/js/config.js?v=6"></script>
+<script src="../assets/js/core.js?v=6"></script>
+<script src="../assets/js/app.js?v=6"></script>
+<script src="../assets/js/pages/seller_products.js?v=6"></script>
+</body>
+</html>

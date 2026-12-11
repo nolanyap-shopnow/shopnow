@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 60 360 360" width="600" height="600"><ellipse cx="300" cy="545" rx="190" ry="18" fill="#0f2341" opacity=".10"/>
+<defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3d45"/><stop offset="1" stop-color="#1d1f24"/></linearGradient>
+<linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#a86c33"/></linearGradient></defs>
+<g stroke="#2b2b2b" stroke-width="4" fill="none" opacity=".85"><path d="M235 360 L330 470 M365 360 L270 470 M235 360 L365 360 M270 470 L330 470"/></g>
+<path d="M226 340 L176 540" stroke="url(#w)" stroke-width="16" stroke-linecap="round"/>
+<path d="M374 340 L424 540" stroke="url(#w)" stroke-width="16" stroke-linecap="round"/>
+<path d="M262 350 L248 520" stroke="url(#w)" stroke-width="13" stroke-linecap="round" opacity=".8"/>
+<path d="M338 350 L352 520" stroke="url(#w)" stroke-width="13" stroke-linecap="round" opacity=".8"/>
+<path d="M205 70 C250 50 350 50 395 70 C420 80 425 110 420 160 L405 300 C400 330 380 350 300 352 C220 350 200 330 195 300 L180 160 C175 110 180 80 205 70Z" fill="url(#s)"/>
+<path d="M170 290 C170 270 430 270 430 290 C430 345 380 372 300 372 C220 372 170 345 170 290Z" fill="#1d1f24"/>
+<path d="M200 292 C240 282 360 282 400 292" stroke="#fff" stroke-opacity=".18" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M222 90 C260 76 340 76 378 90" stroke="#fff" stroke-opacity=".22" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
