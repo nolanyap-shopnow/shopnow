@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2341">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/img/icon-192.png">
+<title>Product · ShopNow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<!-- ShopNow front end: this page is plain HTML. Its data comes from the PHP REST API (see assets/js/config.js). -->
+<noscript><p style="padding:24px;font-family:sans-serif">ShopNow needs JavaScript. Please turn it on and reload the page.</p></noscript>
+<div id="page" hidden>
+<a class="pd-back" href="index.html#items"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Back to shop</a>
+<div id="product"><div class="qv-loading"><div class="spinner"></div></div></div>
+<div id="more"></div>
+</div>
+<script src="assets/js/config.js?v=6"></script>
+<script src="assets/js/core.js?v=6"></script>
+<script src="assets/js/app.js?v=6"></script>
+<script src="assets/js/pages/product.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2341">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/img/icon-192.png">
+<title>Address · ShopNow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<!-- ShopNow front end: this page is plain HTML. Its data comes from the PHP REST API (see assets/js/config.js). -->
+<noscript><p style="padding:24px;font-family:sans-serif">ShopNow needs JavaScript. Please turn it on and reload the page.</p></noscript>
+<div id="page" hidden>
+<div class="addr-page">
+ <a class="pd-back" id="back" href="addresses.html">‹ Back</a>
+ <h1 class="addr-title" id="addr-title">New Address</h1>
+ <div id="addr-msg"></div>
+ <form class="addr-form" data-address-form novalidate>
+  <input type="hidden" name="region"><input type="hidden" name="region_code"><input type="hidden" name="province"><input type="hidden" name="province_code">
+  <input type="hidden" name="city"><input type="hidden" name="city_code"><input type="hidden" name="barangay"><input type="hidden" name="barangay_code">
+  <section class="addr-card">
+   <h2>Address Details</h2>
+   <label class="uline"><span>Full Name</span><input name="full_name" required maxlength="120" autocomplete="name"><button type="button" class="clear-x" data-clear aria-label="Clear full name">×</button></label>
+   <label class="uline"><span>Phone Number</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX"><button type="button" class="clear-x" data-clear aria-label="Clear phone number">×</button></label>
+   <button type="button" class="uline loc-row" data-loc-open aria-haspopup="dialog">
+    <span>Region, Province, City, Barangay</span><b data-loc-text class="ph">Select your location</b>
+    <i><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></i>
+   </button>
+   <div class="loc-manual" data-loc-manual hidden>
+    <p class="small text-muted mb-2">Location list unavailable. Type your address parts instead:</p>
+    <input class="form-control mb-2" data-manual="region" placeholder="Region (e.g. Metro Manila)">
+    <input class="form-control mb-2" data-manual="province" placeholder="Province">
+    <input class="form-control mb-2" data-manual="city" placeholder="City / Municipality">
+    <input class="form-control mb-2" data-manual="barangay" placeholder="Barangay">
+   </div>
+   <label class="uline"><span>Postal Code</span><input name="postal_code" required inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="e.g. 1006"><button type="button" class="clear-x" data-clear aria-label="Clear postal code">×</button></label>
+   <label class="uline"><span>Street Name, Building, House No.</span><input name="street" required maxlength="255" autocomplete="street-address"><button type="button" class="clear-x" data-clear aria-label="Clear street">×</button></label>
+  </section>
+  <section class="addr-card">
+   <div class="addr-opt"><span>Label As</span>
+    <div class="label-chips"><label><input type="radio" name="label" value="Home" checked><span>Home</span></label><label><input type="radio" name="label" value="Work"><span>Work</span></label></div>
+   </div>
+   <div class="addr-opt"><span>Set As Default Address<small id="default-note" hidden>This is your default address</small></span>
+    <label class="switch"><input type="checkbox" name="is_default" value="1"><i></i><b>Set as default address</b></label>
+   </div>
+  </section>
+  <div class="addr-actions">
+   <button type="button" class="btn btn-outline-orange" id="del-btn" hidden>Delete</button>
+   <button type="submit" class="btn btn-orange">Submit</button>
+  </div>
+ </form>
+</div>
+<div class="loc-sheet" data-loc-sheet hidden>
+ <div class="loc-panel" role="dialog" aria-modal="true" aria-labelledby="loc-title">
+  <header class="loc-top"><button type="button" class="chip icon" data-loc-close aria-label="Close">‹</button><b id="loc-title">Select Location</b></header>
+  <ol class="loc-trail" data-loc-trail></ol>
+  <label class="search-pill loc-search"><input type="search" data-loc-search placeholder="Search" autocomplete="off"></label>
+  <div class="loc-head" data-loc-head></div>
+  <ul class="loc-list" data-loc-list role="listbox"></ul>
+  <div class="loc-msg" data-loc-msg hidden></div>
+ </div>
+</div>
+</div>
+<script src="assets/js/config.js?v=6"></script>
+<script src="assets/js/core.js?v=6"></script>
+<script src="assets/js/app.js?v=6"></script>
+<script src="assets/js/pages/address_form.js?v=6"></script>
+</body>
+</html>

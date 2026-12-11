@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2341">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/img/icon-192.png">
+<title>Explore · ShopNow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<!-- ShopNow front end: this page is plain HTML. Its data comes from the PHP REST API (see assets/js/config.js). -->
+<noscript><p style="padding:24px;font-family:sans-serif">ShopNow needs JavaScript. Please turn it on and reload the page.</p></noscript>
+<div id="page" hidden>
+<form method="get" class="explore-head" id="explore" action="index.html">
+ <input type="hidden" name="sort" value="newest">
+ <h1 class="page-title">Explore</h1>
+ <nav class="pill-tabs" aria-label="Sort products">
+  <a data-sort="newest" href="#">All</a><a data-sort="low" href="#">Price: low to high</a><a data-sort="high" href="#">Price: high to low</a>
+ </nav>
+ <div class="explore-tools">
+  <label class="search-pill"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" placeholder="Search products"></label>
+  <details class="filter-pop">
+   <summary class="chip">Filters</summary>
+   <div class="filter-body">
+    <input class="form-control" type="number" step="0.01" min="0" name="min" placeholder="Min price (₱)">
+    <input class="form-control" type="number" step="0.01" min="0" name="max" placeholder="Max price (₱)">
+    <button class="btn btn-primary">Apply filters</button>
+    <a class="btn btn-outline-secondary" href="index.html" id="clear-all" hidden>Clear all</a>
+   </div>
+  </details>
+ </div>
+</form>
+<div id="hero" hidden>
+<section class="hero-bento spotlight">
+ <div class="bento mint" data-reveal><h2 id="pay-title">Pay when it arrives</h2><p id="pay-text"></p><a class="btn" href="#items">Browse products</a></div>
+ <div class="bento butter" data-reveal style="--d:.08s" id="sell-box"></div>
+ <div class="bento fav" data-reveal style="--d:.16s"><h2>Favourites</h2><div id="fav-strip"></div></div>
+</section>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"></div></div>
+</div>
+<div class="p-grid spotlight" id="items"></div>
+<div class="empty-state" id="empty" hidden><h5>No products found</h5><p>Try another keyword or adjust your price range.</p><a href="index.html" class="btn btn-outline-primary">Clear filters</a></div>
+<div id="pager"></div>
+</div>
+<script src="assets/js/config.js?v=6"></script>
+<script src="assets/js/core.js?v=6"></script>
+<script src="assets/js/app.js?v=6"></script>
+<script src="assets/js/pages/index.js?v=6"></script>
+</body>
+</html>
