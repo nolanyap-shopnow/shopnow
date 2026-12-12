@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-<link rel="stylesheet" href="../assets/css/style.css?v=8">
-<link rel="stylesheet" href="../assets/css/shop-cart.css?v=8">
+<link rel="stylesheet" href="../assets/css/style.css?v=9">
+<link rel="stylesheet" href="../assets/css/shop-cart.css?v=9">
 <style>[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -26,14 +26,31 @@
 <h5 id="form-title">Add product</h5>
 <form id="product-form">
  <div class="form-row">
-  <div class="col-md-4"><input required name="name" class="form-control mb-2" placeholder="Product name"></div>
-  <div class="col-md-2"><input required type="number" step=".01" min="0" name="price" class="form-control mb-2" placeholder="Price"></div>
+  <div class="col-md-5"><input required name="name" class="form-control mb-2" placeholder="Product name"></div>
+  <div class="col-md-2"><input required type="number" step=".01" min="0" name="price" class="form-control mb-2" placeholder="Price (₱)"></div>
   <div class="col-md-2"><input required type="number" min="0" name="stock" class="form-control mb-2" placeholder="Stock"></div>
-  <div class="col-md-4"><input name="image" class="form-control mb-2" placeholder="Image URL (optional)"></div>
+  <div class="col-md-3"><input name="category" class="form-control mb-2" placeholder="Category (e.g. Kitchen)"></div>
  </div>
- <div class="form-row">
-  <div class="col-md-4"><input name="category" class="form-control mb-2" placeholder="Category (e.g. Kitchen)"></div>
-  <div class="col-md-8"><textarea name="gallery" rows="2" class="form-control mb-2" placeholder="Extra image URLs for the product viewer - one per line (optional, up to 8)"></textarea></div>
+ <div class="photo-up">
+  <div class="photo-main">
+   <span class="photo-prev" id="main-prev"><small>No photo yet</small></span>
+   <div class="photo-main-tools">
+    <b>Main photo</b>
+    <label class="btn btn-primary btn-sm mb-0">Upload photo<input type="file" id="main-file" accept="image/jpeg,image/png,image/webp" hidden></label>
+    <button type="button" class="btn btn-link btn-sm text-danger" id="main-clear" hidden>Remove</button>
+    <input name="image" class="form-control form-control-sm" placeholder="…or paste an image link">
+    <small class="text-muted">JPG, PNG or WEBP, up to 3 MB. Use your own photos.</small>
+   </div>
+  </div>
+  <div class="photo-gal">
+   <b>More photos <small class="text-muted">(up to 8, shown in the product viewer)</small></b>
+   <div class="gal-thumbs" id="gal-thumbs"></div>
+   <div class="gal-tools">
+    <label class="btn btn-outline-primary btn-sm mb-0">+ Add photos<input type="file" id="gal-files" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
+    <input class="form-control form-control-sm" id="gal-link" placeholder="…or paste a link"><button type="button" class="btn btn-outline-secondary btn-sm" id="gal-add-link">Add link</button>
+   </div>
+  </div>
+  <p class="small mb-0" id="up-status" role="status"></p>
  </div>
  <textarea name="description" class="form-control mb-2" placeholder="Description"></textarea>
  <button class="btn btn-primary" type="submit">Save product</button>
@@ -41,9 +58,9 @@
 </form></div></div>
 <div id="prod-table"></div>
 </div>
-<script src="../assets/js/config.js?v=8"></script>
-<script src="../assets/js/core.js?v=8"></script>
-<script src="../assets/js/app.js?v=8"></script>
-<script src="../assets/js/pages/seller_products.js?v=8"></script>
+<script src="../assets/js/config.js?v=9"></script>
+<script src="../assets/js/core.js?v=9"></script>
+<script src="../assets/js/app.js?v=9"></script>
+<script src="../assets/js/pages/seller_products.js?v=9"></script>
 </body>
 </html>

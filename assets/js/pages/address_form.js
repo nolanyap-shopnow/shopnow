@@ -21,7 +21,7 @@ SN.boot({ login: true, title: 'Address' }).then(function () {
     var loc = [a.region, a.province, a.city, a.barangay].filter(Boolean).join(', '), lt = form.querySelector('[data-loc-text]');
     if (loc) { lt.textContent = loc; lt.classList.remove('ph'); }
     if (id) document.getElementById('del-btn').hidden = false;
-    var sc = document.createElement('script'); sc.src = SN.url('assets/js/address.js?v=8'); document.body.appendChild(sc);   // the location picker
+    var sc = document.createElement('script'); sc.src = SN.url('assets/js/address.js?v=9'); document.body.appendChild(sc);   // the location picker
   });
 
   form.addEventListener('submit', function (e) {

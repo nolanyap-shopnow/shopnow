@@ -4,11 +4,8 @@ const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce
 const CAN_HOVER = window.matchMedia && matchMedia('(hover: hover)').matches;
 if (!IN_APP && 'serviceWorker' in navigator) { navigator.serviceWorker.register(APP_BASE + 'service-worker.js').catch(()=>{}); }
 /* Inside the ShopNow app, assets/js/core.js loads the push script once it knows who is logged in. */
-async function enableBrowserNotifications(){
- if(!('Notification' in window)){alert('Browser notifications are not supported.');return;}
- const permission=await Notification.requestPermission();
- if(permission==='granted') new Notification('ShopNow notifications enabled',{body:'You may receive order updates while this page is open.'});
-}
+/* Desktop notifications: see SN.desktopNotes in core.js (buttons with data-desktop-notes). */
+function enableBrowserNotifications() { return window.SN ? SN.desktopNotes.enable() : null; }
 
 /* ---------------------------------------------------------------
    Mobile menu (off-canvas sidebar)

@@ -1,8 +1,7 @@
 /* notifications.html: GET api/notifications.php, then PUT (mark all read), DELETE to clear */
 SN.boot({ login: true, title: 'Notifications' }).then(function () {
   var box = document.getElementById('notes'), page = parseInt(SN.qs('page'), 10) || 1;
-  if (!SN.inApp) document.getElementById('browser-notif').hidden = false;
-  document.getElementById('browser-notif').addEventListener('click', function () { if (window.enableBrowserNotifications) window.enableBrowserNotifications(); });
+  if (!SN.inApp) { document.getElementById('browser-notif').hidden = false; SN.desktopNotes.paint(); }
   function load() {
     SN.api('GET', 'notifications.php?page=' + page).then(function (r) {
       if (!r.ok) { SN.alert(box, r.data.message); return; }

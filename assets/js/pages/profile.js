@@ -16,7 +16,7 @@ SN.boot({ login: true, title: 'My Profile' }).then(function (s) {
     }
   }
   SN.api('GET', 'profile.php').then(function (r) { if (r.ok) fill(r.data.data); else SN.alert(msg, r.data.message); });
-  document.getElementById(SN.inApp ? 'push-test' : 'browser-notif').hidden = false;
+  document.getElementById(SN.inApp ? 'push-test' : 'browser-notif').hidden = false; SN.desktopNotes.paint();
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -44,5 +44,4 @@ SN.boot({ login: true, title: 'My Profile' }).then(function (s) {
   document.getElementById('push-test').addEventListener('click', function () {
     SN.api('POST', 'profile.php?action=push_test', {}).then(function (r) { SN.alert(msg, r.data.message, r.ok ? 'success' : 'danger'); });
   });
-  document.getElementById('browser-notif').addEventListener('click', function () { if (window.enableBrowserNotifications) window.enableBrowserNotifications(); });
 });

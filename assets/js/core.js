@@ -238,7 +238,7 @@
      Order matters: mobile.js must be listening before cordova.js fires "deviceready". */
   function loadAppScripts() {
     if (!IN_APP) return;
-    [url('assets/js/mobile.js?v=8'), url('app-cordova/cordova.js')].forEach(function (src) {
+    [url('assets/js/mobile.js?v=9'), url('app-cordova/cordova.js')].forEach(function (src) {
       var sc = document.createElement('script'); sc.src = src; sc.async = false; document.head.appendChild(sc);
     });
   }
@@ -261,6 +261,7 @@
       if ((opts.login || opts.roles) && !s.user) { goLogin(); return new Promise(function () {}); }
       render(s);
       loadAppScripts();
+      Desk.start(s);
       if (opts.roles && opts.roles.indexOf(s.user.role) < 0) {
         denied(opts.deniedText || 'This page is not available for your account type.');
         return new Promise(function () {});
@@ -268,6 +269,77 @@
       return s;
     });
   }
+
+  /* ---------------- desktop notifications ----------------
+     While any ShopNow page is open in a computer's browser, check every 30 seconds for new notifications
+     (GET api/notifications.php?since=<last id>) and show each one as a desktop pop-up.
+     The ShopNow phone app uses real push notifications instead (Firebase). */
+  var Desk = (function () {
+    var timer = null, uid = 0, busy = false;
+    function supported() { return 'Notification' in window && !IN_APP; }
+    function key() { return 'sn_note_last_' + uid; }
+    function last(v) { try { if (v !== undefined) localStorage.setItem(key(), String(v)); return parseInt(localStorage.getItem(key()), 10); } catch (e) { return NaN; } }
+    function show(n) {
+      var opts = { body: n.message, icon: url('assets/img/icon-192.png'), tag: 'shopnow-' + n.id };
+      try {
+        var pop = new Notification(n.title, opts);
+        pop.onclick = function () { window.focus(); location.href = url('notifications.html'); pop.close(); };
+      } catch (e) {   // some browsers only allow pop-ups through the service worker
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(function (reg) { reg.showNotification(n.title, opts); }).catch(function () {});
+      }
+    }
+    function badge(unread) {
+      var chip = document.querySelector('.top-right a[href$="/notifications"]');
+      if (chip && unread > 0 && !chip.querySelector('.badge-dot')) chip.insertAdjacentHTML('beforeend', '<i class="badge-dot"></i>');
+      var side = document.querySelector('.sidebar a[href$="/notifications"]');
+      if (side && unread > 0) { var c = side.querySelector('.count'); if (!c) { c = document.createElement('em'); c.className = 'count'; side.appendChild(c); } c.textContent = unread; }
+    }
+    function check() {
+      if (busy || document.hidden || Notification.permission !== 'granted') return;
+      var since = last(); busy = true;
+      api('GET', 'notifications.php?since=' + (isNaN(since) ? 2147483647 : since), undefined, { noRedirect: true }).then(function (r) {
+        busy = false;
+        if (!r.ok) return;
+        if (isNaN(since)) { last(r.data.latest); return; }   // first time: start from now, don't pop old ones
+        var lastShown = since;
+        r.data.data.forEach(function (n) { if (n.id > last()) { last(n.id); show(n); } lastShown = n.id; });   // another open tab may have shown it already
+        if (r.data.latest > last()) last(r.data.latest);
+        badge(r.data.unread);
+      });
+    }
+    function start(s) {
+      if (!supported() || !s.user || timer) return;
+      uid = s.user.id;
+      if (Notification.permission !== 'granted') return;
+      check(); timer = setInterval(check, 30000);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+    }
+    /* the "Enable desktop notifications" button */
+    function enable() {
+      if (!('Notification' in window)) { toastMsg('This browser does not support desktop notifications.', true); return Promise.resolve(false); }
+      return Promise.resolve(Notification.requestPermission()).then(function (p) {
+        if (p === 'granted') {
+          try { new Notification('ShopNow notifications are on', { body: 'New orders and updates will pop up here while ShopNow is open.', icon: url('assets/img/icon-192.png') }); } catch (e) {}
+          if (SN.session) start(SN.session);
+          toastMsg('Desktop notifications are on.');
+        } else {
+          toastMsg('Notifications are blocked. Click the icon left of the address bar → Site settings → Notifications → Allow, then reload.', true);
+        }
+        paintButtons();
+        return p === 'granted';
+      });
+    }
+    function state() { return !('Notification' in window) ? 'unsupported' : Notification.permission; }
+    function paintButtons() {
+      document.querySelectorAll('[data-desktop-notes]').forEach(function (b) {
+        var st = state();
+        b.disabled = st === 'granted' || st === 'unsupported';
+        b.textContent = st === 'granted' ? 'Desktop notifications are on ✓' : st === 'denied' ? 'Desktop notifications are blocked (allow them in site settings)' : st === 'unsupported' ? 'This browser has no desktop notifications' : 'Enable desktop notifications';
+      });
+    }
+    document.addEventListener('click', function (e) { if (e.target.closest('[data-desktop-notes]')) enable(); });
+    return { start: start, enable: enable, check: check, paint: paintButtons, state: state };
+  })();
 
   /* re-run the visual effects (reveal, gallery, steppers, favourites) on new content */
   function after(root) { if (window.SNUI) window.SNUI.refresh(root); }
@@ -367,6 +439,6 @@
     api: api, boot: boot, after: after, url: url, qs: qs, withQs: withQs, goLogin: goLogin, safeNext: safeNext,
     icon: icon, esc: esc, money: money, fmtDate: fmtDate, firstLetter: firstLetter, statusBadge: statusBadge, paymentBadge: paymentBadge,
     pagination: pagination, alert: alertIn, flashNext: flashNext, busy: busy, formData: formData, toast: toastMsg, setCartCount: setCartCount,
-    productCard: productCard, relatedCard: relatedCard, productDetail: productDetail
+    productCard: productCard, relatedCard: relatedCard, productDetail: productDetail, desktopNotes: Desk
   };
 })();
