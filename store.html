@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2341">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/img/icon-192.png">
+<title>Store · ShopNow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
+<link rel="stylesheet" href="assets/css/shop-cart.css?v=8">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<!-- ShopNow front end: this page is plain HTML. Its data comes from the PHP REST API (see assets/js/config.js). -->
+<noscript><p style="padding:24px;font-family:sans-serif">ShopNow needs JavaScript. Please turn it on and reload the page.</p></noscript>
+<div id="page" hidden>
+<a class="pd-back" href="./#items"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Back to shop</a>
+<header class="store-head" id="store-head"><div class="qv-loading"><div class="spinner"></div></div></header>
+<p class="store-note" id="store-note" hidden></p>
+<form class="store-tools" id="store-search" method="get" action="store">
+ <input type="hidden" name="id">
+ <label class="search-pill"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" placeholder="Search in this store"></label>
+ <select class="form-control" name="sort" style="max-width:200px" aria-label="Sort"><option value="newest">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+</form>
+<nav class="store-cats" id="store-cats"></nav>
+<div class="p-grid spotlight" id="store-items"></div>
+<div class="empty-state" id="store-empty" hidden><h5>No products here</h5><p>This store has no products that match.</p></div>
+<div id="store-pager"></div>
+<div class="pick-bar" id="pick-bar" hidden>
+ <label><input type="checkbox" class="sn-check" id="pick-all"> Select all</label>
+ <span id="pick-count" class="text-muted small">Nothing selected</span>
+ <a href="cart" id="view-cart" class="small" hidden>View cart →</a>
+ <span class="pick-sum">Total<br><b id="pick-total">₱0.00</b></span>
+ <button type="button" class="btn btn-orange" id="pick-add" disabled>Add to cart</button>
+</div>
+</div>
+<script src="assets/js/config.js?v=8"></script>
+<script src="assets/js/core.js?v=8"></script>
+<script src="assets/js/app.js?v=8"></script>
+<script src="assets/js/pages/store.js?v=8"></script>
+</body>
+</html>

@@ -8,7 +8,7 @@ SN.boot({ roles: ['customer', 'seller'], title: 'My Purchases' }).then(function 
 
   function card(o) {
     var canCancel = o.status === 'Pending' && o.payment_status !== 'paid';
-    var h = '<article class="o-card" data-reveal><header class="o-head"><span class="o-shop">' + SN.icon('store', 17) + '<b>' + SN.esc(o.shop_name || 'ShopNow seller') + '</b></span>' +
+    var h = '<article class="o-card" data-reveal><header class="o-head"><span class="o-shop">' + SN.icon('store', 17) + (o.seller_id ? '<a href="' + SN.url('store?id=' + o.seller_id) + '"><b>' + SN.esc(o.shop_name || 'ShopNow seller') + '</b></a>' : '<b>' + SN.esc(o.shop_name || 'ShopNow seller') + '</b>') + '</span>' +
       '<span class="o-meta">Order #' + o.id + ' · ' + SN.fmtDate(o.created_at, true) + '</span><span class="o-status">' + SN.statusBadge(o.status) + '</span></header>';
     o.items.forEach(function (it) {
       h += '<a class="co-item" href="' + SN.url('product?id=' + it.product_id) + '"><span class="cart-thumb">' + (it.image ? '<img src="' + SN.esc(it.image) + '" alt="">' : '<span class="ph">' + SN.esc(SN.firstLetter(it.name)) + '</span>') +

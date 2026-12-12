@@ -165,7 +165,7 @@
     if (!u) return { nav: [['compass', 'Explore', 'index.html']], quick: [] };
     if (role === 'super_admin') { nav = [['chart', 'Dashboard', 'superadmin/index.html'], ['users', 'All users', 'superadmin/users.html'], ['check', 'Approvals', 'admin/approvals.html', s.pending], ['receipt', 'Transactions', 'superadmin/transactions.html'], ['clipboard', 'Logs', 'superadmin/logs.html'], ['compass', 'Website', 'index.html']]; quick = [['plus', 'Add user', 'superadmin/users.html?new=1']]; }
     else if (role === 'admin') { nav = [['check', 'Approvals', 'admin/approvals.html', s.pending], ['users', 'Users', 'admin/users.html'], ['compass', 'Website', 'index.html']]; quick = [['plus', 'Add user', 'admin/users.html?new=1']]; }
-    else if (role === 'seller') { nav = [['compass', 'Explore', 'index.html'], ['cart', 'Cart', 'cart.html', s.cart_count], ['bag', 'My purchases', 'customer/orders.html'], ['box', 'My products', 'seller/products.html'], ['list', 'Seller orders', 'seller/orders.html', s.stat[0]]]; quick = [['plus', 'Add product', 'seller/products.html?new=1']]; }
+    else if (role === 'seller') { nav = [['compass', 'Explore', 'index.html'], ['cart', 'Cart', 'cart.html', s.cart_count], ['bag', 'My purchases', 'customer/orders.html'], ['box', 'My products', 'seller/products.html'], ['list', 'Seller orders', 'seller/orders.html', s.stat[0]], ['store', 'My store', 'store.html?id=' + u.id]]; quick = [['plus', 'Add product', 'seller/products.html?new=1']]; }
     else { nav = [['compass', 'Explore', 'index.html'], ['cart', 'Cart', 'cart.html', s.cart_count], ['bag', 'My purchases', 'customer/orders.html'], ['store', u.seller_status === 'pending' ? 'Seller application' : 'Start selling', 'seller/apply.html']]; quick = [['plus', 'Start shopping', 'index.html#items']]; }
     if (role === 'customer' || role === 'seller') nav.push(['pin', 'My addresses', 'addresses.html']);
     nav.push(['bell', 'Notifications', 'notifications.html', s.unread]);
@@ -238,7 +238,7 @@
      Order matters: mobile.js must be listening before cordova.js fires "deviceready". */
   function loadAppScripts() {
     if (!IN_APP) return;
-    [url('assets/js/mobile.js?v=7'), url('app-cordova/cordova.js')].forEach(function (src) {
+    [url('assets/js/mobile.js?v=8'), url('app-cordova/cordova.js')].forEach(function (src) {
       var sc = document.createElement('script'); sc.src = src; sc.async = false; document.head.appendChild(sc);
     });
   }
@@ -322,7 +322,7 @@
     h += '<span class="stock-badge ' + stockClass + '">' + esc(stockText) + '</span><h1 class="pd-title">' + esc(p.name) + '</h1><div class="pd-price">' + money(p.price) + '</div>';
     h += String(p.description || '').trim() !== '' ? '<p class="pd-desc">' + esc(p.description) + '</p>'
       : '<p class="pd-desc">Sold by <b>' + esc(p.seller.shop_name) + '</b>, a seller reviewed by our admins. ' + (online ? 'Pay by cash on delivery, GCash, Maya or card.' : 'Pay in cash when your order arrives.') + '</p>';
-    h += '<div class="pd-meta"><span><b>SKU :</b>' + esc(p.sku) + '</span><span><b>Category :</b>' + esc(p.category) + '</span><span><b>Seller :</b>' + esc(p.seller.shop_name) + '</span></div><div class="pd-buy">';
+    h += '<div class="pd-meta"><span><b>SKU :</b>' + esc(p.sku) + '</span><span><b>Category :</b>' + esc(p.category) + '</span><span><b>Seller :</b><a href="' + url('store.html?id=' + p.seller.id) + '">' + esc(p.seller.shop_name) + '</a></span></div><div class="pd-buy">';
     if (canBuy(p, s) && stock > 0) {
       h += '<form data-ajax-cart><input type="hidden" name="product_id" value="' + p.id + '"><div class="pd-qty"><b>QTY :</b><div class="stepper" data-stepper><button type="button" data-step="-1" aria-label="Decrease quantity">−</button><input type="number" name="quantity" value="01" min="1" max="' + stock + '" inputmode="numeric" aria-label="Quantity"><button type="button" data-step="1" aria-label="Increase quantity">+</button></div></div>';
       h += '<div class="pd-actions"><button class="btn btn-cart" type="submit">' + icon('bag', 19) + '<span>Add to cart</span></button>' + favBtn + '</div></form>';
@@ -336,6 +336,7 @@
       h += '<p class="text-muted mb-0">Admin accounts can\'t place orders. Use a customer or seller account to shop.</p>';
     }
     h += '</div><div class="pd-perks"><div><b>' + (online ? 'COD, GCash, Maya, card' : 'Cash on delivery') + '</b>' + (online ? 'Pay the way you like' : 'Pay when it arrives') + '</div><div><b>Verified seller</b>Reviewed by an admin</div><div><b>Order tracking</b>Updates in My orders</div></div>';
+    h += '<a class="pd-store" href="' + url('store.html?id=' + p.seller.id) + '">' + icon('store', 18) + '<span><b>' + esc(p.seller.shop_name) + '</b><small>Visit store · pick more items from this seller</small></span>' + icon('right', 16) + '</a>';
     if (partial) h += '<a class="btn btn-outline-secondary btn-sm pd-full" href="' + url('product.html?id=' + p.id) + '">Open full details</a>';
     return h + '</div></section>';
   }

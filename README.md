@@ -8,7 +8,7 @@ which runs separately on Z.com together with the MySQL database.
 
 | Part | Technology | Hosted on |
 |---|---|---|
-| Front end (this repository) | HTML, CSS, Bootstrap 4, JavaScript (`fetch`) | GitHub Pages: https://nolanyap-shopnow.github.io/shopnow/ |
+| Front end (this repository) | HTML, CSS, Bootstrap 4, JavaScript (`fetch`) | GitHub Pages: https://store.shopnowtest.online/ |
 | Back end | PHP REST API (GET, POST, PUT, DELETE), JSON | Z.com: https://shopnowtest.online/api/ |
 | Database | MySQL | Z.com |
 | Mobile app | Apache Cordova (Android), Firebase push | opens this front end |
@@ -23,7 +23,7 @@ which runs separately on Z.com together with the MySQL database.
 
 ## Pages
 
-`index.html` (shop), `product.html`, `cart.html`, `checkout.html`, `payment_return.html`, `login.html`, `register.html`,
+`index.html` (shop), `product.html`, `store.html` (a seller's store), `cart.html`, `checkout.html`, `payment_return.html`, `login.html`, `register.html`,
 `forgot.html`, `reset.html`, `verify.html`, `resend_verification.html`, `profile.html`, `addresses.html`, `address_form.html`,
 `notifications.html`, `customer/orders.html`, `seller/products.html`, `seller/orders.html`, `seller/apply.html`,
 `admin/approvals.html`, `admin/users.html`, `superadmin/index.html`, `superadmin/users.html`, `superadmin/transactions.html`,
