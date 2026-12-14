@@ -41,6 +41,10 @@ SN.boot({ login: true, title: 'My Profile' }).then(function (s) {
       SN.busy(btn, false); SN.alert(msg, r.data.message, r.ok ? 'success' : 'danger'); if (r.ok) pw.reset();
     });
   });
+  document.getElementById('pw-email').addEventListener('click', function () {
+    var btn = this; SN.busy(btn, true, 'Sending…');
+    SN.api('POST', 'password.php', { by_email: true }).then(function (r) { SN.busy(btn, false); SN.alert(msg, r.data.message, r.ok ? 'success' : 'danger'); });
+  });
   document.getElementById('push-test').addEventListener('click', function () {
     SN.api('POST', 'profile.php?action=push_test', {}).then(function (r) { SN.alert(msg, r.data.message, r.ok ? 'success' : 'danger'); });
   });

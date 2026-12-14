@@ -1,6 +1,11 @@
 /* customer/orders.html (My Purchases): GET api/orders.php?tab=, PUT api/orders.php?id= {action} */
 SN.boot({ roles: ['customer', 'seller'], title: 'My Purchases' }).then(function () {
   var tab = SN.qs('tab') || 'all', box = document.getElementById('orders'), tabsEl = document.getElementById('tabs');
+  var sort = ['oldest', 'high', 'low'].indexOf(SN.qs('sort')) >= 0 ? SN.qs('sort') : 'newest';
+  var sortSel = document.getElementById('sort');
+  sortSel.value = sort;
+  sortSel.addEventListener('change', function () { location.href = SN.withQs({ sort: sortSel.value === 'newest' ? '' : sortSel.value }); });
+
   // In the app: open the PayMongo page that checkout asked for (it opens in the phone's browser)
   try { var pay = sessionStorage.getItem('open_pay'); sessionStorage.removeItem('open_pay');
     if (pay && /^https:\/\/[a-z0-9.-]*paymongo\.com\//i.test(pay)) setTimeout(function () { location.href = pay; }, 400); } catch (x) {}
@@ -26,10 +31,10 @@ SN.boot({ roles: ['customer', 'seller'], title: 'My Purchases' }).then(function 
     return h + '</span></footer></article>';
   }
   function load() {
-    SN.api('GET', 'orders.php?tab=' + encodeURIComponent(tab)).then(function (r) {
+    SN.api('GET', 'orders.php?tab=' + encodeURIComponent(tab) + '&sort=' + sort).then(function (r) {
       if (!r.ok) { SN.alert(box, r.data.message); return; }
       tab = r.data.tab;
-      tabsEl.innerHTML = Object.keys(r.data.tabs).map(function (k) { return '<a class="' + (k === tab ? 'active' : '') + '" href="?tab=' + k + '">' + SN.esc(r.data.tabs[k]) + '</a>'; }).join('');
+      tabsEl.innerHTML = Object.keys(r.data.tabs).map(function (k) { return '<a class="' + (k === tab ? 'active' : '') + '" href="' + SN.esc(SN.withQs({ tab: k })) + '">' + SN.esc(r.data.tabs[k]) + '</a>'; }).join('');
       box.innerHTML = r.data.data.map(card).join('') || '<div class="empty-state"><h5>No orders here</h5><p>' + (tab === 'all' ? 'When you buy something it will show up here.' : 'Nothing in “' + SN.esc(r.data.tabs[tab]) + '” right now.') + '</p><a class="btn btn-primary" href="' + SN.url('./#items') + '">Start shopping</a></div>';
       SN.after(box);
     });
@@ -41,7 +46,7 @@ SN.boot({ roles: ['customer', 'seller'], title: 'My Purchases' }).then(function 
     SN.api('PUT', 'orders.php?id=' + b.dataset.id, { action: b.dataset.act }).then(function (r) {
       SN.busy(b, false);
       SN.alert('#flash', r.data.message, r.ok ? 'info' : 'danger');
-      if (r.ok && r.data.tab && r.data.tab !== tab) { SN.flashNext(r.data.message); location.href = '?tab=' + r.data.tab; return; }
+      if (r.ok && r.data.tab && r.data.tab !== tab) { SN.flashNext(r.data.message); location.href = SN.withQs({ tab: r.data.tab }); return; }
       load();
     });
   });

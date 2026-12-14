@@ -165,7 +165,7 @@
     if (!u) return { nav: [['compass', 'Explore', 'index.html']], quick: [] };
     if (role === 'super_admin') { nav = [['chart', 'Dashboard', 'superadmin/index.html'], ['users', 'All users', 'superadmin/users.html'], ['check', 'Approvals', 'admin/approvals.html', s.pending], ['receipt', 'Transactions', 'superadmin/transactions.html'], ['clipboard', 'Logs', 'superadmin/logs.html'], ['compass', 'Website', 'index.html']]; quick = [['plus', 'Add user', 'superadmin/users.html?new=1']]; }
     else if (role === 'admin') { nav = [['check', 'Approvals', 'admin/approvals.html', s.pending], ['users', 'Users', 'admin/users.html'], ['compass', 'Website', 'index.html']]; quick = [['plus', 'Add user', 'admin/users.html?new=1']]; }
-    else if (role === 'seller') { nav = [['compass', 'Explore', 'index.html'], ['cart', 'Cart', 'cart.html', s.cart_count], ['bag', 'My purchases', 'customer/orders.html'], ['box', 'My products', 'seller/products.html'], ['list', 'Seller orders', 'seller/orders.html', s.stat[0]], ['store', 'My store', 'store.html?id=' + u.id]]; quick = [['plus', 'Add product', 'seller/products.html?new=1']]; }
+    else if (role === 'seller') { nav = [['compass', 'Explore', 'index.html'], ['cart', 'Cart', 'cart.html', s.cart_count], ['bag', 'My purchases', 'customer/orders.html'], ['box', 'My products', 'seller/products.html'], ['list', 'Seller orders', 'seller/orders.html', s.stat[0]], ['wallet', 'My income', 'seller/income.html'], ['store', 'My store', 'store.html?id=' + u.id]]; quick = [['plus', 'Add product', 'seller/products.html?new=1']]; }
     else { nav = [['compass', 'Explore', 'index.html'], ['cart', 'Cart', 'cart.html', s.cart_count], ['bag', 'My purchases', 'customer/orders.html'], ['store', u.seller_status === 'pending' ? 'Seller application' : 'Start selling', 'seller/apply.html']]; quick = [['plus', 'Start shopping', 'index.html#items']]; }
     if (role === 'customer' || role === 'seller') nav.push(['pin', 'My addresses', 'addresses.html']);
     nav.push(['bell', 'Notifications', 'notifications.html', s.unread]);
@@ -238,7 +238,7 @@
      Order matters: mobile.js must be listening before cordova.js fires "deviceready". */
   function loadAppScripts() {
     if (!IN_APP) return;
-    [url('assets/js/mobile.js?v=9'), url('app-cordova/cordova.js')].forEach(function (src) {
+    [url('assets/js/mobile.js?v=10'), url('app-cordova/cordova.js')].forEach(function (src) {
       var sc = document.createElement('script'); sc.src = src; sc.async = false; document.head.appendChild(sc);
     });
   }

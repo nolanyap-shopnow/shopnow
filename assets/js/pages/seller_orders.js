@@ -1,6 +1,11 @@
 /* seller/orders.html: GET api/seller_orders.php?tab=, PUT ?id= {status} */
 SN.boot({ roles: ['seller'], title: 'Seller Orders', deniedText: 'Only seller accounts have seller orders.' }).then(function () {
   var tab = SN.qs('tab') || 'all', box = document.getElementById('orders'), tabsEl = document.getElementById('tabs');
+  var sort = ['oldest', 'high', 'low'].indexOf(SN.qs('sort')) >= 0 ? SN.qs('sort') : 'newest';
+  var sortSel = document.getElementById('sort');
+  sortSel.value = sort;
+  sortSel.addEventListener('change', function () { location.href = SN.withQs({ sort: sortSel.value === 'newest' ? '' : sortSel.value }); });
+
   function card(o) {
     var h = '<article class="o-card" data-reveal><header class="o-head"><span class="o-shop">' + SN.icon('user', 17) + '<b>' + SN.esc(o.buyer.name) + '</b></span>' +
       '<span class="o-meta">Order #' + o.id + ' · ' + SN.fmtDate(o.created_at, true) + '</span><span class="o-status">' + SN.statusBadge(o.status) + '</span></header>';
@@ -17,10 +22,10 @@ SN.boot({ roles: ['seller'], title: 'Seller Orders', deniedText: 'Only seller ac
     return h + '</span></footer></article>';
   }
   function load() {
-    SN.api('GET', 'seller_orders.php?tab=' + encodeURIComponent(tab)).then(function (r) {
+    SN.api('GET', 'seller_orders.php?tab=' + encodeURIComponent(tab) + '&sort=' + sort).then(function (r) {
       if (!r.ok) { SN.alert(box, r.data.message); return; }
       tab = r.data.tab;
-      tabsEl.innerHTML = Object.keys(r.data.tabs).map(function (k) { return '<a class="' + (k === tab ? 'active' : '') + '" href="?tab=' + k + '">' + SN.esc(r.data.tabs[k]) + '</a>'; }).join('');
+      tabsEl.innerHTML = Object.keys(r.data.tabs).map(function (k) { return '<a class="' + (k === tab ? 'active' : '') + '" href="' + SN.esc(SN.withQs({ tab: k })) + '">' + SN.esc(r.data.tabs[k]) + '</a>'; }).join('');
       box.innerHTML = r.data.data.map(card).join('') || '<div class="empty-state"><h5>No orders here</h5><p>Orders for your products will show up here.</p></div>';
       SN.after(box);
     });
