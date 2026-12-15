@@ -69,7 +69,7 @@
       h += '<div class="col-12"><button type="submit" class="btn btn-success">' + (u.id ? 'Save changes' : (SUPER ? 'Create user' : 'Add user')) + '</button></div></form>';
       if (!SUPER && !u.id) h += '<p class="small text-muted mt-2 mb-0">The new user gets an email link to set their own password.</p>';
       if (u.id && !self) {
-        h += '<div class="pw-reset" id="pw-reset"><h6>Reset password</h6><p class="small text-muted mb-2">Type a new password for ' + SN.esc(u.name) + ' (or press Generate), then give it to them. They get a notification and an email, and can change it later on their Profile page.</p>' +
+        h += '<div class="pw-reset" id="pw-reset"><h6>Reset password</h6><p class="small text-muted mb-2">Type a new password for ' + SN.esc(u.name) + ' (or press Generate). It is emailed to <b>' + SN.esc(u.email) + '</b>, and they must choose their own password when they log in.</p>' +
           '<div id="rp-msg"></div><div class="rp-row"><input id="rp-pass" class="form-control" type="text" minlength="8" maxlength="72" autocomplete="off" spellcheck="false" placeholder="New password (at least 8 characters)">' +
           '<button type="button" class="btn btn-outline-secondary" data-gen>Generate</button><button type="button" class="btn btn-warning" data-rp="' + u.id + '">Reset password</button></div>' +
           '<p class="small mb-0 mt-2">Or <button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-link="' + u.id + '">email them a reset link</button> so they choose their own password.</p></div>';
@@ -87,16 +87,19 @@
       if (!editId) { panel.innerHTML = formHTML({ id: 0, name: '', email: '', role: fr && ROLES[fr] ? fr : 'customer', approval_status: 'approved', verified: true }); bindForm(0); return; }
       SN.api('GET', 'users.php?id=' + editId).then(function (r) {
         if (!r.ok) { SN.alert(msg, r.data.message); return; }
-        panel.innerHTML = formHTML(r.data.data, r.data.detail); bindForm(editId);
+        panel.innerHTML = formHTML(r.data.data, r.data.detail); bindForm(editId, r.data.data, r.data.product_count || 0);
         var rp = document.getElementById('pw-reset');
         if (rp && SN.qs('reset')) { rp.scrollIntoView({ block: 'center' }); rp.classList.add('flash'); document.getElementById('rp-pass').focus(); }
       });
     }
-    function bindForm(id) {
+    function bindForm(id, u, nProducts) {
       var f = document.getElementById('uform');
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         var body = SN.formData(f), btn = f.querySelector('button[type=submit]');
+        if (u && u.role === 'seller' && nProducts && f.elements.role && !f.elements.role.disabled && f.elements.role.value !== 'seller' &&
+            !confirm(u.name + ' has ' + nProducts + ' product' + (nProducts > 1 ? 's' : '') + '.\n\nIf this account is no longer a Seller, ' + (nProducts > 1 ? 'they' : 'it') +
+              ' will be hidden from the shop (not deleted). ' + (nProducts > 1 ? 'They come' : 'It comes') + ' back if you make the account a Seller again.\n\nChange the role anyway?')) return;
         if (f.elements.is_verified) body.is_verified = f.elements.is_verified.checked || f.elements.is_verified.disabled;
         if (f.elements.role.disabled) delete body.role;
         SN.busy(btn, true);
@@ -133,12 +136,12 @@
       if (rb) {
         var inp = document.getElementById('rp-pass'), pw = inp.value.trim(), box = document.getElementById('rp-msg');
         if (pw.length < 8) { SN.alert(box, 'The new password must be at least 8 characters.'); inp.focus(); return; }
-        if (!confirm('Reset the password of this account to:\n\n' + pw + '\n\nMake sure you can give it to them.')) return;
+        if (!confirm('Reset this password?\n\nThe new password will be emailed to the account\'s registered email, and they must choose their own password when they log in.')) return;
         SN.busy(rb, true);
         SN.api('PUT', 'users.php?id=' + rb.dataset.rp, { action: 'reset_password', password: pw }).then(function (r) {
           SN.busy(rb, false);
           if (!r.ok) { SN.alert(box, r.data.message); return; }
-          SN.alert(box, r.data.message + ' New password: ' + pw, 'success');
+          SN.alert(box, r.data.message + (r.data.emailed ? '' : ' New password: ' + pw), r.data.emailed ? 'success' : 'warning');
           inp.value = '';
         });
       }

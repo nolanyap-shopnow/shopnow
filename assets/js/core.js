@@ -259,9 +259,14 @@
       document.body.dataset.user = s.user ? s.user.id : 0;
       if (opts.guest && s.user) { location.replace(safeNext(qs('next')) || url(s.user.home)); return new Promise(function () {}); }
       if ((opts.login || opts.roles) && !s.user) { goLogin(); return new Promise(function () {}); }
+      // password reset by an administrator: choose a new password before anything else
+      if (s.user && s.user.must_change && HERE !== 'profile' && HERE !== 'logout') {
+        flashNext('Your password was reset by an administrator. Please choose your own new password to continue.');
+        location.replace(url('profile.html')); return new Promise(function () {});
+      }
       render(s);
       loadAppScripts();
-      Desk.start(s);
+      if (!(s.user && s.user.must_change)) Desk.start(s);
       if (opts.roles && opts.roles.indexOf(s.user.role) < 0) {
         denied(opts.deniedText || 'This page is not available for your account type.');
         return new Promise(function () {});

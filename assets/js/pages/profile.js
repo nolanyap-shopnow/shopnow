@@ -1,6 +1,16 @@
 /* profile.html: GET / PUT api/profile.php, POST picture, PUT api/password.php */
 SN.boot({ login: true, title: 'My Profile' }).then(function (s) {
   var form = document.getElementById('profile-form'), pw = document.getElementById('pw-form'), msg = document.getElementById('profile-msg');
+  var mustChange = !!(s.user && s.user.must_change);
+  if (mustChange) {   // after an admin reset: only the password form is usable until a new password is chosen
+    var note = document.createElement('div');
+    note.className = 'alert alert-warning'; note.setAttribute('role', 'alert');
+    note.textContent = 'Your password was reset by an administrator. Type the temporary password from your email as the current password, then choose your own new password.';
+    pw.parentNode.insertBefore(note, pw);
+    Array.prototype.forEach.call(form.elements, function (el) { el.disabled = true; });
+    var b2 = document.getElementById('pw-email'); if (b2) b2.disabled = true;
+    setTimeout(function () { pw.scrollIntoView({ block: 'center' }); pw.elements.current_password.focus(); }, 300);
+  }
   function fill(d) {
     form.elements.name.value = d.name; form.elements.contact_number.value = d.contact_number || ''; document.getElementById('email').value = d.email;
     var shop = document.getElementById('shop-field');
@@ -61,6 +71,7 @@ SN.boot({ login: true, title: 'My Profile' }).then(function (s) {
     e.preventDefault();
     var btn = pw.querySelector('button[type=submit]'); SN.busy(btn, true);
     SN.api('PUT', 'password.php', SN.formData(pw)).then(function (r) {
+      if (r.ok && mustChange) { SN.flashNext(r.data.message); location.href = SN.url(r.data.next || s.user.home); return; }
       SN.busy(btn, false); SN.alert(msg, r.data.message, r.ok ? 'success' : 'danger'); if (r.ok) pw.reset();
     });
   });

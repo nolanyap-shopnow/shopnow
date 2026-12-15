@@ -11,7 +11,7 @@ SN.boot({ guest: true, title: 'Login' }).then(function () {
         if (r.data.need_verify) box.querySelector('.alert').insertAdjacentHTML('beforeend', ' <a href="resend_verification">Resend verification email</a>');
         return;
       }
-      location.href = SN.safeNext(SN.qs('next')) || SN.url(r.data.user.home);
+      location.href = r.data.user.must_change ? SN.url('profile') : (SN.safeNext(SN.qs('next')) || SN.url(r.data.user.home));
     });
   });
 });
