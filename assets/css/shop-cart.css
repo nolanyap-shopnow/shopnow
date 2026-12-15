@@ -145,3 +145,27 @@
 .text-orange{color:var(--orange)}
 @media(max-width:991px){.inc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:575px){.inc-grid{grid-template-columns:1fr}.inc-chart{gap:6px}.inc-val{display:none}.inc-table{display:block;overflow-x:auto}}
+
+/* Seller order status: progressive step buttons */
+.st-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 16px 14px;border-top:1px dashed #dfe5ee}
+.st-btn{border:1.5px solid #cfd8e6;background:#fff;color:#1b2a41;border-radius:999px;padding:5px 13px;font-size:.82rem;font-weight:600;line-height:1.3;cursor:pointer;transition:background .15s,border-color .15s}
+.st-btn.done{background:#e8f6ef;border-color:#9fd8bb;color:#1f7a4f}
+.st-btn.now{background:#1f3b73;border-color:#1f3b73;color:#fff}
+.st-btn.go{background:#f47a2a;border-color:#f47a2a;color:#fff}
+.st-btn.go:hover{background:#dd6418}
+.st-btn.off,.st-btn:disabled{opacity:.45;cursor:not-allowed}
+.st-btn.done:disabled,.st-btn.now:disabled{opacity:1}
+.st-cancel{margin-left:auto;border-color:#e9a3a3;color:#b42318}
+.st-cancel:not(:disabled):hover{background:#fdecec}
+.st-cancel.now{background:#b42318;border-color:#b42318;color:#fff;opacity:1}
+.st-arrow{color:#9aa6b8;font-weight:700}
+.st-note{flex-basis:100%;color:#b26b00}
+@media(max-width:576px){.st-cancel{margin-left:0}.st-arrow{display:none}}
+
+/* ---------- Users: admin password reset ---------- */
+.pw-reset{margin-top:18px;padding:16px 18px;border:1px solid #f3d9a4;background:#fffaf0;border-radius:14px}
+.pw-reset h6{font-weight:800;margin-bottom:4px}
+.pw-reset .rp-row{display:flex;gap:8px;flex-wrap:wrap}
+.pw-reset .rp-row .form-control{flex:1 1 220px;max-width:340px;font-family:Consolas,Menlo,monospace;letter-spacing:.5px}
+.pw-reset.flash{animation:rpFlash 1.6s ease 1}
+@keyframes rpFlash{0%,60%{box-shadow:0 0 0 4px rgba(244,122,42,.45)}100%{box-shadow:none}}

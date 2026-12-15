@@ -18,16 +18,39 @@ SN.boot({ login: true, title: 'My Profile' }).then(function (s) {
   SN.api('GET', 'profile.php').then(function (r) { if (r.ok) fill(r.data.data); else SN.alert(msg, r.data.message); });
   document.getElementById(SN.inApp ? 'push-test' : 'browser-notif').hidden = false; SN.desktopNotes.paint();
 
+  /* Photos up to 10 MB are accepted. Before uploading, the browser resizes the picture
+     to 800 px (JPEG), so even a 10 MB photo uploads as a small file on any host. */
+  function shrinkPic(file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || !window.createImageBitmap) return Promise.resolve(file);
+    return createImageBitmap(file).then(function (bmp) {
+      var scale = Math.min(1, 800 / Math.max(bmp.width, bmp.height));
+      if (scale === 1 && file.size <= 1024 * 1024) return file;
+      var c = document.createElement('canvas'); c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+      return new Promise(function (res) {
+        c.toBlob(function (blob) { res(blob && blob.size < file.size ? new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : file); }, 'image/jpeg', 0.88);
+      });
+    }).catch(function () { return file; });
+  }
+  /* warn as soon as a too-big file is chosen */
+  form.elements.profile_picture.addEventListener('change', function () {
+    var f = this.files[0];
+    if (f && f.size > 10 * 1024 * 1024) { SN.alert(msg, 'Image must be 10 MB or smaller. This one is ' + (f.size / 1048576).toFixed(2) + ' MB. Please choose a smaller photo.', 'danger'); this.value = ''; }
+    else SN.alert(msg, '');
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = form.querySelector('button[type=submit]'); SN.busy(btn, true);
     var file = form.elements.profile_picture.files[0];
+    if (file && file.size > 10 * 1024 * 1024) { SN.busy(btn, false); SN.alert(msg, 'Image must be 10 MB or smaller. This one is ' + (file.size / 1048576).toFixed(2) + ' MB.', 'danger'); return; }
     var body = { name: form.elements.name.value, contact_number: form.elements.contact_number.value };
     if (!document.getElementById('shop-field').hidden) body.shop_name = form.elements.shop_name.value;
     SN.api('PUT', 'profile.php', body).then(function (r) {
       if (!r.ok || !file) return r;
-      var fd = new FormData(); fd.append('profile_picture', file);
-      return SN.api('POST', 'profile.php', fd, { form: true });
+      return shrinkPic(file).then(function (small) {
+        var fd = new FormData(); fd.append('profile_picture', small);
+        return SN.api('POST', 'profile.php', fd, { form: true });
+      });
     }).then(function (r) {
       SN.busy(btn, false);
       SN.alert(msg, r.data.message, r.ok ? 'success' : 'danger');

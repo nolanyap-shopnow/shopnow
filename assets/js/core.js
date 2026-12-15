@@ -238,7 +238,7 @@
      Order matters: mobile.js must be listening before cordova.js fires "deviceready". */
   function loadAppScripts() {
     if (!IN_APP) return;
-    [url('assets/js/mobile.js?v=10'), url('app-cordova/cordova.js')].forEach(function (src) {
+    [url('assets/js/mobile.js?v=11'), url('app-cordova/cordova.js')].forEach(function (src) {
       var sc = document.createElement('script'); sc.src = src; sc.async = false; document.head.appendChild(sc);
     });
   }
